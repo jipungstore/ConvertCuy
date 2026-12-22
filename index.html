@@ -35,7 +35,7 @@ footer{margin-top:40px;background:#F3F8FD;padding:24px 0;border-top:1px solid #E
 .v>.w{padding-bottom:20px;padding-top:20px}
 .rs{border:1px solid #E5E7EB;border-radius:12px;padding:10px;margin:10px 0}.rs img{max-width:100%;max-height:200px;display:block;margin-bottom:6px}
 .dl{display:inline-block;background:#005A9E;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 6px 6px 0}
-.er{color:#B91C1C}.ok{color:#004E8C}
+.er{color:#B91C1C}.ok{display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px 14px;border:1px solid #BBF7D0;border-radius:12px;background:#F0FDF4;color:#166534;font-size:14px;font-weight:600}.okmark{display:inline-flex;flex:0 0 25px;width:25px;height:25px;align-items:center;justify-content:center;border-radius:50%;background:#16A34A;color:#fff;font-size:16px;font-weight:800;line-height:1}
 .bt{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.bt a{display:inline-block;padding:12px 18px;border-radius:10px;background:#0078D4;color:#17251B;font-weight:700;text-decoration:none}
 html,body{background:#fff}
 header{border-bottom:3px solid #0078D4}
@@ -258,7 +258,7 @@ const field=([i,l,t,o,df])=>'<label>'+l+'</label>'+(t=='ta'?'<textarea id="f_'+i
 async function go(t){const v={};t.f.forEach(x=>{const e=$('#f_'+x[0]);v[x[0]]=x[2]=='file'?[...e.files]:e.value});
 const o=$('#out'),b=$('#go');o.innerHTML='<div class="ld"></div>';b.disabled=1;b.textContent='Memproses...';
 try{await Promise.all((t.lib||[]).map(lib));const r=await t.run(v,o);
-if(typeof r=='string'){const a=E('textarea');a.readOnly=1;a.rows=8;a.value=r;const c=E('button','Salin','s');c.type='button';c.onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(r);ok=1}catch(e){a.focus();a.select();a.setSelectionRange(0,r.length);try{ok=document.execCommand('copy')}catch(e2){}}c.textContent=ok?'Tersalin':'Teks sudah terpilih, tekan lama lalu Salin'};o.append(a,c)}o.prepend(E('p','\u2714 Selesai! Hasil ada di bawah.','ok'))}
+if(typeof r=='string'){const a=E('textarea');a.readOnly=1;a.rows=8;a.value=r;const c=E('button','Salin','s');c.type='button';c.onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(r);ok=1}catch(e){a.focus();a.select();a.setSelectionRange(0,r.length);try{ok=document.execCommand('copy')}catch(e2){}}c.textContent=ok?'Tersalin':'Teks sudah terpilih, tekan lama lalu Salin'};o.append(a,c)}o.prepend(E('p','<span class="okmark" aria-hidden="true">\u2713</span><span>Selesai! Hasil ada di bawah.</span>','ok'))}
 catch(e){const p=E('p',null,'er');p.textContent=e.message||String(e);o.append(p)}
 o.querySelector('.ld')?.remove();b.disabled=0;b.textContent='Proses'}
 const pr=s=>s.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7').replace(/-/g,'\u2212');
