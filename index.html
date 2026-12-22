@@ -109,6 +109,8 @@ html,body{background:#F3F8FD}
 #v-tool #tu select,
 #v-tool #tu textarea{font-weight:600}
 
+/* Ikon kategori SVG */
+#chips .ch span svg{display:block;width:23px;height:23px}
 /* Kartu kategori: tampilan ringkas dan konsisten */
 #chips{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
 #chips .ch{box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:2px;min-height:76px;padding:12px;border:1px solid #DCE7F1;border-radius:16px;background:linear-gradient(145deg,#fff,#F7FAFD);color:#17251B;text-align:left;font-size:14px;font-weight:700;line-height:1.3;box-shadow:0 2px 7px rgba(0,60,120,.06);transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
@@ -369,8 +371,18 @@ $('#all').innerHTML=r.map(card).join('')||'<p>Layanan tidak ditemukan.</p>';docu
 function route(){const h=location.hash||'#/',m=h.match(/^#\/t\/(\d+)$/),id=m?'tool':{'#/tentang':'tentang','#/privasi':'privasi','#/ketentuan':'ketentuan','#/kontak':'kontak'}[h]||'home';
 document.querySelectorAll('.v').forEach(e=>e.hidden=1);$('#v-'+id).hidden=0;if(m)tool(+m[1]);$('nav').classList.remove('o');
 if(h=='#/layanan')$('#sem').scrollIntoView();else scrollTo(0,0)}
-const IC=['\u{1F4C4}','\u{1F5BC}\uFE0F','\u{1F4DD}','\u{1F9EE}','\u{1F533}','\u{1F393}','\u{1F4BB}','\u{1F50D}'];
-$('#chips').innerHTML=['<button class="ch"><span>\u2728</span>Semua</button>',...CN.map((n,i)=>'<button class="ch"><span>'+IC[i]+'</span>'+n+'<small>'+T.filter(t=>t.c==i).length+' alat</small></button>')].join('');
+const svgIcon=(paths)=>'<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+const IC=[
+svgIcon('<path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M9 13h6M9 17h6"/>'),
+svgIcon('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'),
+svgIcon('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>'),
+svgIcon('<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 6h8M8 10h2m4 0h2M8 14h2m4 0h2M8 18h8"/>'),
+svgIcon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-3 5h4v-4"/>'),
+svgIcon('<path d="M2 9 12 4l10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>'),
+svgIcon('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
+svgIcon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/>')
+];
+$('#chips').innerHTML=['<button class="ch"><span>'+svgIcon('<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>')+'</span>Semua</button>',...CN.map((n,i)=>'<button class="ch"><span>'+IC[i]+'</span>'+n+'<small>'+T.filter(t=>t.c==i).length+' alat</small></button>')].join('');
 document.querySelectorAll('.ch').forEach((b,i)=>b.onclick=()=>{cat=i-1;rd()});
 $('#pop').innerHTML=T.filter(t=>t.pop).map(card).join('');$('#new').innerHTML=T.filter(t=>t.new).map(card).join('');
 $('#q').oninput=rd;$('#sf').onsubmit=e=>{e.preventDefault();rd();$('#sem').scrollIntoView()};
