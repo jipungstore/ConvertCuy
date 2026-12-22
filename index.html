@@ -170,7 +170,7 @@ html,body{background:#F3F8FD}
 <div class="ad"><!-- IKLAN: pasang kode iklan (footer) di sini -->Area iklan</div></div></footer>
 <script>
 const $=s=>document.querySelector(s),E=(t,h,c)=>{const e=document.createElement(t);if(h!=null)e.innerHTML=h;if(c)e.className=c;return e};
-const PL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',DX='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js',MW='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',H2P='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',QL='https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js',XL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const PL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PJ='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',DX='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js',MW='https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',H2P='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',QL='https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js',XL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const CN=['PDF Converter','Image Converter','Document Converter','Calculator','QR Code Generator','Student Tools','Developer Tools','SEO Tools'];
 const L={},lib=u=>L[u]||(L[u]=new Promise((r,j)=>{const s=E('script');s.src=u;s.onload=r;s.onerror=()=>{delete L[u];j(Error('Gagal memuat library. Periksa koneksi internet.'))};document.head.append(s)}));
 const dl=(o,b,n)=>{const a=E('a',null,'dl');a.textContent='\u2B07 Unduh '+n;a.href=URL.createObjectURL(b);a.download=n;o.append(a)};
