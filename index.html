@@ -258,7 +258,7 @@ const field=([i,l,t,o,df])=>'<label>'+l+'</label>'+(t=='ta'?'<textarea id="f_'+i
 async function go(t){const v={};t.f.forEach(x=>{const e=$('#f_'+x[0]);v[x[0]]=x[2]=='file'?[...e.files]:e.value});
 const o=$('#out'),b=$('#go');o.innerHTML='<div class="ld"></div>';b.disabled=1;b.textContent='Memproses...';
 try{await Promise.all((t.lib||[]).map(lib));const r=await t.run(v,o);
-if(typeof r=='string'){const a=E('textarea');a.readOnly=1;a.rows=8;a.value=r;const c=E('button','Salin','s');c.type='button';c.onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(r);ok=1}catch(e){a.focus();a.select();a.setSelectionRange(0,r.length);try{ok=document.execCommand('copy')}catch(e2){}}c.textContent=ok?'Tersalin':'Teks sudah terpilih, tekan lama lalu Salin'};o.append(a,c)}o.prepend(E('p','<span class="okmark" aria-hidden="true">\u2713</span><span>Selesai! Hasil ada di bawah.</span>','ok'))}
+if(typeof r=='string'){const a=E('textarea');a.readOnly=1;a.rows=8;a.value=r;const c=E('button','Salin','s');c.type='button';c.onclick=async()=>{let ok=0;try{await navigator.clipboard.writeText(r);ok=1}catch(e){a.focus();a.select();a.setSelectionRange(0,r.length);try{ok=document.execCommand('copy')}catch(e2){}}c.textContent=ok?'Tersalin':'Teks sudah terpilih, tekan lama lalu Salin'};o.append(a,c)}o.prepend(E('p','<span class="okmark" aria-hidden="true">\u2713</span><span>Selesai</span>','ok'))}
 catch(e){const p=E('p',null,'er');p.textContent=e.message||String(e);o.append(p)}
 o.querySelector('.ld')?.remove();b.disabled=0;b.textContent='Proses'}
 const pr=s=>s.replace(/\*/g,'\u00D7').replace(/\//g,'\u00F7').replace(/-/g,'\u2212');
