@@ -383,7 +383,7 @@ svgIcon('<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>'),
 svgIcon('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/>')
 ];
 $('#chips').innerHTML=['<button class="ch"><span>'+svgIcon('<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/>')+'</span>Semua</button>',...CN.map((n,i)=>'<button class="ch"><span>'+IC[i]+'</span>'+n+'<small>'+T.filter(t=>t.c==i).length+' alat</small></button>')].join('');
-document.querySelectorAll('.ch').forEach((b,i)=>b.onclick=()=>{cat=i-1;rd()});
+document.querySelectorAll('.ch').forEach((b,i)=>b.onclick=()=>{cat=i-1;rd();$('#sem').scrollIntoView({behavior:'smooth',block:'start'})});
 $('#pop').innerHTML=T.filter(t=>t.pop).map(card).join('');$('#new').innerHTML=T.filter(t=>t.new).map(card).join('');
 $('#q').oninput=rd;$('#sf').onsubmit=e=>{e.preventDefault();rd();$('#sem').scrollIntoView()};
 $('#hb').onclick=()=>$('nav').classList.toggle('o');
