@@ -85,6 +85,19 @@ html,body{background:#F3F8FD}
 #pop,#new{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px}#pop>.c,#new>.c{flex:0 0 82%;max-width:330px;scroll-snap-align:start}
 .p,.bt a,.ch.on{color:#fff}.ch.on small{color:#E1EFFA}.bdg{background:#E1EFFA;color:#004E8C}
 
+
+/* Pengalaman scroll dan interaksi yang lebih halus */
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{-webkit-overflow-scrolling:touch}
+#pop,#new{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.c{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+button,.p,.s,.cb,.bt a,.dl{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active,.p:active,.s:active,.cb:active,.bt a:active,.dl:active{transform:scale(.98)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.c:hover{transform:translateY(-3px)}
+button:hover,.p:hover,.s:hover,.cb:hover,.bt a:hover,.dl:hover{filter:brightness(.97)}
+}
+
 /* Pengubah bahasa */
 .lang-wrap{position:relative;margin-left:12px;flex:0 0 auto}.lang-btn{display:flex;align-items:center;gap:7px;min-height:40px;padding:7px 11px;border:1px solid #DCE7EF;border-radius:12px;background:#fff;color:#17251B;font-weight:700}.lang-btn span:first-child{font-size:18px}.lang-arrow{font-size:12px;color:#6B7280}.lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:180px;padding:6px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.lang-menu[hidden]{display:none}.lang-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:11px;border:0;border-radius:8px;background:#fff;color:#17251B;text-align:left}.lang-menu button:hover{background:#F3F8FD}.lang-menu button b{color:#0078D4;font-size:12px}@media(max-width:700px){.lang-wrap{margin-left:auto;margin-right:8px}.nav{gap:6px}}
 
